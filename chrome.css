@@ -5,9 +5,9 @@
 :root {
   --zen-exit-size: 13px;
   --zen-exit-gap: 5px;
-  --zen-exit-red: hsl(0, 50%, 50%);
-  --zen-exit-yellow: hsl(60, 50%, 50%);
-  --zen-exit-green: hsl(130, 50%, 40%);
+  --zen-exit-red: #f8524f;
+  --zen-exit-yellow: #f8b32c;
+  --zen-exit-green: #26bd3b;
   --zen-exit-grey: var(--zen-colors-border, #4d4d4d);
   --zen-exit-trans: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
