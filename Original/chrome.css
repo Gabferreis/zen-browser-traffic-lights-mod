@@ -1,0 +1,93 @@
+/* ========================================= */
+/* MACOS TRAFFIC LIGHT BUTTONS (REPO STYLE) */
+/* ========================================= */
+
+/* Container Setup */
+.titlebar-buttonbox {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0 5px !important;
+}
+
+/* Base Button Styling */
+.titlebar-button {
+  appearance: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 8px !important;
+  transition: background-color 0.1s ease, border-color 0.1s ease !important;
+  cursor: pointer;
+  /* Repo "Normal" State Base Borders */
+  border: 1px solid transparent !important;
+}
+
+/* Hide Default Native Icons */
+.titlebar-button > .toolbarbutton-icon,
+.titlebar-button > image {
+  display: none !important;
+}
+
+/* --- COLORS (Based on lwouis/macos-traffic-light-buttons-as-SVG) --- */
+
+/* 1. CLOSE (RED) */
+/* Normal */
+.titlebar-close {
+  background-color: #ed6a5f !important;
+  border-color: #e24b41 !important;
+}
+/* Hover - Repo uses specific dark red symbol #460804 */
+.titlebar-close:hover {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2L8 8M8 2L2 8' stroke='%23460804' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+/* Pressed - Repo values: Fill b15048, Border a14239 */
+.titlebar-close:active {
+  background-color: #b15048 !important;
+  border-color: #a14239 !important;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2L8 8M8 2L2 8' stroke='%23170101' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+/* 2. MINIMIZE (YELLOW) */
+/* Normal */
+.titlebar-min {
+  background-color: #f6be50 !important;
+  border-color: #e1a73e !important;
+}
+/* Hover - Repo uses specific brownish symbol #90591d */
+.titlebar-min:hover {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='10' height='2' viewBox='0 0 10 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1H9' stroke='%2390591d' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+/* Pressed - Repo values: Fill b8923b, Border a67f36 */
+.titlebar-min:active {
+  background-color: #b8923b !important;
+  border-color: #a67f36 !important;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='10' height='2' viewBox='0 0 10 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1H9' stroke='%23532a0a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
+/* 3. MAXIMIZE (GREEN) */
+/* Normal */
+.titlebar-max,
+.titlebar-restore {
+  background-color: #61c555 !important;
+  border-color: #2dac2f !important;
+}
+/* Hover - Repo uses specific dark green symbol #2a6218 */
+.titlebar-max:hover,
+.titlebar-restore:hover {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 8L8 2M8 2H4M8 2V6' stroke='%232a6218' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 8V4M2 8H6' stroke='%232a6218' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+/* Pressed - Repo values: Fill 4a9741, Border 428234 */
+.titlebar-max:active,
+.titlebar-restore:active {
+  background-color: #4a9741 !important;
+  border-color: #428234 !important;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 8L8 2M8 2H4M8 2V6' stroke='%23113107' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 8V4M2 8H6' stroke='%23113107' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}

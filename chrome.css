@@ -1,0 +1,139 @@
+/* ============================================================ */
+/* ZEN TRAFFIC LIGHTS (OFFICIAL SUBMISSION VERSION)            */
+/* ============================================================ */
+
+:root {
+  --zen-exit-size: 13px;
+  --zen-exit-gap: 5px;
+  --zen-exit-red: hsl(0, 50%, 50%);
+  --zen-exit-yellow: hsl(60, 50%, 50%);
+  --zen-exit-green: hsl(130, 50%, 40%);
+  --zen-exit-grey: var(--zen-colors-border, #4d4d4d);
+  --zen-exit-trans: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* DEEPENED COLORS FOR LIGHT MODE VISIBILITY */
+@media (prefers-color-scheme: light) {
+  :root {
+    --zen-exit-red: hsl(5, 95%, 45%);
+    --zen-exit-yellow: hsl(38, 100%, 45%);
+    --zen-exit-green: hsl(135, 85%, 35%);
+    --zen-exit-grey: #8a8a8a;
+  }
+}
+
+/* 1. PREFERENCES: BUTTON SIZE */
+@media -moz-pref("mod.zen-traffic-lights.button_size_large") {
+  :root {
+    --zen-exit-size: 15px;
+    --zen-exit-gap: 7px;
+  }
+}
+
+/* Container Spacing */
+.titlebar-buttonbox {
+  margin-left: 10px;
+  margin-right: 12px !important;
+  padding-block: 6px !important;
+  box-sizing: border-box !important;
+}
+
+.titlebar-buttonbox-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-block: 6px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Sidebar Fixes */
+#browser-sidebar .titlebar-buttonbox-container {
+  padding: 12px 0 !important;
+  margin-right: 0 !important;
+  flex-direction: row !important;
+}
+
+/* Base Button Styling */
+.titlebar-button {
+  appearance: none !important;
+  -moz-appearance: none !important;
+  list-style-image: none !important;
+  background-image: none !important;
+  width: var(--zen-exit-size) !important;
+  height: var(--zen-exit-size) !important;
+  min-width: var(--zen-exit-size) !important;
+  min-height: var(--zen-exit-size) !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  margin-left: var(--zen-exit-gap) !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 0px !important;
+  transition: var(--zen-exit-trans) !important;
+  background-color: var(--zen-exit-grey) !important;
+  
+  /* AGGRESSIVE ICON HIDING */
+  color: transparent !important;
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+}
+
+/* Hide Default Icons */
+.titlebar-button > .toolbarbutton-icon,
+.titlebar-button > .toolbarbutton-badge-stack,
+.titlebar-button > image {
+  visibility: collapse !important;
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* 2. PREFERENCES: BOLD TACTILE ANIMATIONS */
+@media -moz-pref("mod.zen-traffic-lights.animations_enabled") {
+  .titlebar-button:hover {
+    transform: scale(1.15, 1.4) !important;
+    filter: brightness(1.2) !important;
+    border-radius: 12px !important;
+  }
+  .titlebar-button:active {
+    transform: scale(0.8) !important;
+    transition: transform 0.05s ease !important;
+  }
+}
+
+/* --- COLORS & MODES --- */
+
+/* MODE: COLORS ALWAYS */
+@media not -moz-pref("mod.zen-traffic-lights.colors_on_hover") {
+  .titlebar-close { background-color: var(--zen-exit-red) !important; }
+  .titlebar-min { background-color: var(--zen-exit-green) !important; }
+  .titlebar-max, .titlebar-restore { background-color: var(--zen-exit-yellow) !important; }
+}
+
+/* Inverte a ordem dos botões de janela e itens do topo da barra lateral */
+#zen-sidebar-top-buttons {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+}
+
+/* Garante que a ordem interna dos botões (minimizar, maximizar, fechar) não fique ao contrário */
+.titlebar-buttonbox {
+  flex-direction: row-reverse !important;
+}
+
+
+
+/*
+.titlebar-buttonbox-container > .titlebar-buttonbox {
+  flex-direction: row-reverse !important;
+}
+
+.titlebar-buttonbox > .titlebar-button {
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+*/
