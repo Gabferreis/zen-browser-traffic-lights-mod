@@ -124,16 +124,9 @@
   flex-direction: row-reverse !important;
 }
 
-
-
-/*
-.titlebar-buttonbox-container > .titlebar-buttonbox {
-  flex-direction: row-reverse !important;
-}
-
-.titlebar-buttonbox > .titlebar-button {
-  flex-shrink: 0 !important;
-  position: relative !important;
+/* Remove Copy URL button (optional) (delete if not wanted) */
+#zen-copy-url-button {
+  display: none !important;
 }
 
 */
